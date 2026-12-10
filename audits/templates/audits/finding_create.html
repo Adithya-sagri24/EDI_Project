@@ -1,0 +1,107 @@
+{% extends 'audits/base.html' %}
+
+{% block title %}Log New Audit Finding | Audit & Compliance Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+    <div class="col-lg-8 col-xl-7">
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'audit_list' %}" class="text-decoration-none">Audits</a></li>
+                {% if selected_audit_id %}
+                    <li class="breadcrumb-item"><a href="{% url 'audit_detail' selected_audit_id %}" class="text-decoration-none">{{ selected_audit_id }}</a></li>
+                {% endif %}
+                <li class="breadcrumb-item active" aria-current="page">Log New Finding</li>
+            </ol>
+        </nav>
+
+        <!-- Form Card -->
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-white py-3 border-bottom d-flex justify-content-between align-items-center">
+                <div>
+                    <h4 class="fw-bold text-dark mb-1">
+                        <i class="bi bi-exclamation-triangle text-warning me-2"></i>Log Audit Finding / Observation
+                    </h4>
+                    <p class="text-muted small mb-0">Record non-compliance items, security gaps, or process deficiencies discovered during an audit.</p>
+                </div>
+                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1.5 rounded-pill">
+                    <i class="bi bi-bug me-1"></i> Defect Entry
+                </span>
+            </div>
+
+            <div class="card-body p-4">
+                {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Please correct the errors below.</strong>
+                        {% for field in form %}
+                            {% for error in field.errors %}<div>{{ field.label }}: {{ error }}</div>{% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+                    </div>
+                {% endif %}
+                <form method="post" action="{% url 'finding_create' %}">
+                    {% csrf_token %}
+
+                    <!-- Linked Audit Dropdown -->
+                    <div class="mb-4">
+                        <label for="audit_id" class="form-label fw-semibold text-secondary">Linked Audit <span class="text-danger">*</span></label>
+                        <select name="audit_id" id="audit_id" class="form-select" required>
+                            <option value="" disabled {% if not form.audit_id.value %}selected{% endif %}>-- Select Parent Audit Record --</option>
+                            {% for audit in audits %}
+                                <option value="{{ audit.id }}" {% if form.audit_id.value|stringformat:'s' == audit.id %}selected{% endif %}>
+                                    {{ audit.id }} — {{ audit.title }} ({{ audit.type }})
+                                </option>
+                            {% endfor %}
+                        </select>
+                        <div class="form-text">Select the active or completed audit under which this finding was observed.</div>
+                    </div>
+
+                    <!-- Finding Title / Summary -->
+                    <div class="mb-4">
+                        <label for="title" class="form-label fw-semibold text-secondary">Finding Title / Summary <span class="text-danger">*</span></label>
+                        <input type="text" name="title" id="title" class="form-control" value="{{ form.title.value|default:'' }}" placeholder="e.g. Outdated Access Control Lists on Legacy Production Server" required>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Severity Choice -->
+                        <div class="col-md-6">
+                            <label for="severity" class="form-label fw-semibold text-secondary">Severity Rating <span class="text-danger">*</span></label>
+                            <select name="severity" id="severity" class="form-select" required>
+                                <option value="" disabled {% if not form.severity.value %}selected{% endif %}>-- Select Severity Level --</option>
+                                <option value="Low" {% if form.severity.value == 'Low' %}selected{% endif %}>Low — Minor documentation or process advisory</option>
+                                <option value="Medium" {% if form.severity.value == 'Medium' %}selected{% endif %}>Medium — Moderate compliance gap or risk exposure</option>
+                                <option value="High" {% if form.severity.value == 'High' %}selected{% endif %}>High — Critical security non-compliance / urgent remediation</option>
+                            </select>
+                        </div>
+
+                        <!-- Date Found -->
+                        <div class="col-md-6">
+                            <label for="date_found" class="form-label fw-semibold text-secondary">Date Discovered / Logged <span class="text-danger">*</span></label>
+                            <input type="date" name="date_found" id="date_found" class="form-control" value="{{ form.date_found.value|default:'' }}" required>
+                        </div>
+                    </div>
+
+                    <!-- Detailed Description & Root Cause -->
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-semibold text-secondary">Detailed Description & Evidence <span class="text-danger">*</span></label>
+                        <textarea name="description" id="description" class="form-control" rows="4" placeholder="Describe the non-compliance item in detail, including affected assets, evidence gathered, and root cause analysis..." required>{{ form.description.value|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                        {% if selected_audit_id %}
+                            <a href="{% url 'audit_detail' selected_audit_id %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                        {% else %}
+                            <a href="{% url 'audit_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                        {% endif %}
+                        <button type="submit" class="btn btn-warning px-4 fw-semibold text-dark shadow-sm">
+                            <i class="bi bi-check-circle-fill me-1"></i> Save Finding Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

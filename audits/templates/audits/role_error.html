@@ -1,0 +1,18 @@
+{% extends 'audits/base.html' %}
+
+{% block title %}Account Configuration Required | Audit & Compliance Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-person-exclamation text-warning display-4"></i>
+                <h1 class="h3 fw-bold text-dark mt-3">Account configuration required</h1>
+                <p class="text-muted mb-4">Your account does not have a role configured. Contact an administrator to update your profile before continuing.</p>
+                <a href="{% url 'logout' %}" class="btn btn-outline-secondary">Sign out</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

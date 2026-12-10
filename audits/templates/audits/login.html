@@ -1,0 +1,52 @@
+{% extends 'audits/base.html' %}
+
+{% block title %}Login | Audit & Compliance Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center py-5">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <div class="bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3 shadow-sm" style="width: 56px; height: 56px;">
+                        <i class="bi bi-shield-lock fs-3"></i>
+                    </div>
+                    <h3 class="fw-bold text-dark mb-1">Account Login</h3>
+                    <p class="text-muted small">Sign in to access your dashboard & records</p>
+                </div>
+
+                {% if form.errors %}
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i> Invalid username or password.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{% url 'login' %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="id_username" class="form-label fw-medium text-secondary">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-person"></i></span>
+                            <input type="text" name="username" autofocus maxlength="150" class="form-control" required id="id_username" placeholder="Enter username">
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="id_password" class="form-label fw-medium text-secondary">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light text-muted"><i class="bi bi-key"></i></span>
+                            <input type="password" name="password" class="form-control" required id="id_password" placeholder="Enter password">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold shadow-sm">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                    </button>
+                </form>
+            </div>
+            <div class="card-footer bg-light text-center py-3 border-0 rounded-bottom">
+                <span class="text-muted small">System Roles: Admin | Auditor | Regular User</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

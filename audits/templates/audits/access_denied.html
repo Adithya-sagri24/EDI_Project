@@ -1,0 +1,26 @@
+{% extends 'audits/base.html' %}
+
+{% block title %}Access Denied | Audit & Compliance Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-5">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-shield-lock text-danger display-4"></i>
+                <h1 class="h3 fw-bold text-dark mt-3">This page is restricted</h1>
+                {% if user_role == 'auditor' %}
+                    <p class="text-muted mb-4">The Admin Dashboard is only available to administrators. You can continue from your assigned audits.</p>
+                    <a href="{% url 'audit_list' %}" class="btn btn-primary">Go to My Audits</a>
+                {% elif user_role == 'user' %}
+                    <p class="text-muted mb-4">Your account has read-only access to this area. You can continue from your assigned action items.</p>
+                    <a href="{% url 'action_item_list' %}" class="btn btn-primary">Go to Action Items</a>
+                {% else %}
+                    <p class="text-muted mb-4">Your role does not have permission to perform this action or access this record.</p>
+                    <a href="{% url 'home' %}" class="btn btn-outline-secondary">Return Home</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

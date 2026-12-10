@@ -1,0 +1,119 @@
+{% extends 'audits/base.html' %}
+
+{% block title %}{% if is_edit %}Edit Audit{% else %}Create New Audit{% endif %} | Audit & Compliance Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+    <div class="col-lg-8 col-xl-7">
+        <!-- Breadcrumbs -->
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'audit_list' %}" class="text-decoration-none">Audits</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{% if is_edit %}Edit Audit{% else %}Create New Audit{% endif %}</li>
+            </ol>
+        </nav>
+
+        <!-- Form Card -->
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h4 class="fw-bold text-dark mb-1">
+                    <i class="bi bi-journal-plus text-primary me-2"></i>{% if is_edit %}Edit Audit Record{% else %}Schedule New Audit{% endif %}
+                </h4>
+                <p class="text-muted small mb-0">{% if is_edit %}Update the audit details and save the revised record.{% else %}Fill in the details below to register a new internal or external audit record.{% endif %}</p>
+            </div>
+            <div class="card-body p-4">
+                {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Please correct the errors below.</strong>
+                        {% for field in form %}
+                            {% for error in field.errors %}<div>{{ field.label }}: {{ error }}</div>{% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+                    </div>
+                {% endif %}
+                <form method="post" action="{% if is_edit %}{% url 'audit_edit' audit.id %}{% else %}{% url 'audit_create' %}{% endif %}">
+                    {% csrf_token %}
+
+                    <!-- Audit Title -->
+                    <div class="mb-4">
+                        <label for="title" class="form-label fw-semibold text-secondary">Audit Title <span class="text-danger">*</span></label>
+                        <input type="text" name="title" id="title" class="form-control" value="{{ form.title.value|default:'' }}" placeholder="e.g. ISO 27001 Information Security Audit" required>
+                    </div>
+
+                    <!-- Audit Type (Radio Card Selection) -->
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold text-secondary d-block">Audit Type <span class="text-danger">*</span></label>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card h-100 border p-3 rounded-3 shadow-none">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="audit_type" id="typeInternal" value="Internal" {% if form.audit_type.value == 'Internal' or not form.audit_type.value %}checked{% endif %}>
+                                        <label class="form-check-label w-100" for="typeInternal">
+                                            <span class="fw-bold text-dark d-block">
+                                                <i class="bi bi-house-door-fill text-info me-1"></i> Internal Audit
+                                            </span>
+                                            <small class="text-muted">Conducted by the company's internal compliance & audit team.</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100 border p-3 rounded-3 shadow-none">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="radio" name="audit_type" id="typeExternal" value="External" {% if form.audit_type.value == 'External' %}checked{% endif %}>
+                                        <label class="form-check-label w-100" for="typeExternal">
+                                            <span class="fw-bold text-dark d-block">
+                                                <i class="bi bi-globe text-purple me-1"></i> External Audit
+                                            </span>
+                                            <small class="text-muted">Conducted by outside regulatory bodies, ISO assessors, or third parties.</small>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Scheduled Date -->
+                        <div class="col-md-6">
+                            <label for="scheduled_date" class="form-label fw-semibold text-secondary">Scheduled Date <span class="text-danger">*</span></label>
+                            <input type="date" name="scheduled_date" id="scheduled_date" class="form-control" value="{{ form.scheduled_date.value|default:'' }}" required>
+                        </div>
+
+                        <!-- Department / Scope -->
+                        <div class="col-md-6">
+                            <label for="department" class="form-label fw-semibold text-secondary">Target Department / Scope</label>
+                            <input type="text" name="department" id="department" class="form-control" value="{{ form.department.value|default:'' }}" placeholder="e.g. IT & Security, Finance, Operations">
+                        </div>
+                    </div>
+
+                    <!-- Assigned Auditor -->
+                    <div class="mb-4">
+                        <label for="assigned_auditor" class="form-label fw-semibold text-secondary">Assigned Auditor / External Entity <span class="text-danger">*</span></label>
+                        <select name="assigned_auditor" id="assigned_auditor" class="form-select" required>
+                            <option value="" disabled {% if not form.assigned_auditor.value %}selected{% endif %}>-- Select Lead Auditor / Firm --</option>
+                            {% for option in auditor_options %}
+                                <option value="{{ option }}" {% if form.assigned_auditor.value == option %}selected{% endif %}>{{ option }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label for="description" class="form-label fw-semibold text-secondary">Audit Objectives & Description</label>
+                        <textarea name="description" id="description" class="form-control" rows="4" placeholder="Provide background context, audit scope, standards evaluated, and documentation requirements...">{{ form.description.value|default:'' }}</textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                        <a href="{% url 'audit_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold shadow-sm">
+                            <i class="bi bi-check-circle me-1"></i> {% if is_edit %}Save Audit Changes{% else %}Create Audit Record{% endif %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

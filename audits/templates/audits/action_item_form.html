@@ -1,0 +1,68 @@
+{% extends 'audits/base.html' %}
+
+{% block title %}{% if is_edit %}Edit{% else %}Create{% endif %} Action Item | Audit & Compliance Management System{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+    <div class="col-lg-8 col-xl-7">
+        <nav aria-label="breadcrumb" class="mb-3">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{% url 'action_item_list' %}" class="text-decoration-none">Action Items</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{% if is_edit %}Edit Action Item{% else %}Create Action Item{% endif %}</li>
+            </ol>
+        </nav>
+
+        <div class="card shadow-sm border-0 rounded-3">
+            <div class="card-header bg-white py-3 border-bottom">
+                <h4 class="fw-bold text-dark mb-1">
+                    <i class="bi bi-check2-square text-primary me-2"></i>{% if is_edit %}Edit Action Item{% else %}Create Action Item{% endif %}
+                </h4>
+                <p class="text-muted small mb-0">Record the remediation task, owner, deadline, and current status.</p>
+            </div>
+            <div class="card-body p-4">
+                {% if form.errors %}
+                    <div class="alert alert-danger" role="alert">
+                        <strong>Please correct the errors below.</strong>
+                        {% for field in form %}
+                            {% for error in field.errors %}<div>{{ field.label }}: {{ error }}</div>{% endfor %}
+                        {% endfor %}
+                        {% for error in form.non_field_errors %}<div>{{ error }}</div>{% endfor %}
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{% if is_edit %}{% url 'action_item_edit' item.id %}{% else %}{% url 'action_item_create' %}{% endif %}">
+                    {% csrf_token %}
+                    <div class="mb-4">
+                        <label for="id_title" class="form-label fw-semibold text-secondary">Title <span class="text-danger">*</span></label>
+                        {{ form.title }}
+                    </div>
+                    <div class="mb-4">
+                        <label for="id_description" class="form-label fw-semibold text-secondary">Description</label>
+                        {{ form.description }}
+                    </div>
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label for="id_assigned_to" class="form-label fw-semibold text-secondary">Assigned To <span class="text-danger">*</span></label>
+                            {{ form.assigned_to }}
+                        </div>
+                        <div class="col-md-6">
+                            <label for="id_deadline" class="form-label fw-semibold text-secondary">Deadline <span class="text-danger">*</span></label>
+                            {{ form.deadline }}
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <label for="id_status" class="form-label fw-semibold text-secondary">Status <span class="text-danger">*</span></label>
+                        {{ form.status }}
+                    </div>
+                    <div class="d-flex justify-content-end gap-2 border-top pt-3">
+                        <a href="{% url 'action_item_list' %}" class="btn btn-outline-secondary px-4">Cancel</a>
+                        <button type="submit" class="btn btn-primary px-4 fw-semibold">
+                            <i class="bi bi-check-circle me-1"></i> Save Action Item
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
