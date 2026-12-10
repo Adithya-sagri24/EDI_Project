@@ -1,0 +1,123 @@
+# ROLE AND EXPECTATIONS
+
+Act as a senior academic researcher, PhD-level Computer Science professor, experienced software architect and technical documentation specialist with extensive experience supervising B.Tech Engineering Design and Innovation projects.
+
+You have expertise in academic research, IEEE technical writing, software engineering, system architecture, UML, DFD, ER diagrams, database design, testing and professional report preparation.
+
+Approach this task as if you are preparing a report that will be evaluated by experienced faculty members at Vishwakarma Institute of Technology, Pune. Maintain technical accuracy, academic depth, logical consistency and professional presentation throughout.
+
+# TASK
+
+I have provided a sample report named **EDI_Report_Template_Students**. Create a complete Engineering Design and Innovation (EDI) project report for my current project, following this sample as the primary reference.
+
+First, thoroughly analyse the entire project repository, including its source code, frontend, backend, database, APIs, algorithms, libraries, technologies and overall architecture. Understand how the project actually works before writing the report.
+
+Generate a comprehensive report covering all seven chapters and the required front matter, references and other sections specified in the sample template.
+
+# IMPORTANT REQUIREMENTS
+
+1. Follow the sample report's structure, chapter numbering, formatting, headings, tables and academic guidelines.
+2. Generate all relevant technical diagrams, including System Architecture, DFD Level 0 and Level 1, UML Use Case, Class, Sequence and Activity diagrams, ER Diagram, Component Diagram and Deployment Diagram wherever applicable.
+3. Generate actual rendered diagrams in PNG/SVG format and embed them in the appropriate report sections.
+4. Include detailed explanations of the system architecture, modules, database schema, algorithms, implementation, technologies and workflows.
+5. Include SRS, project planning, scheduling, literature survey, testing tables, results, performance comparison, conclusion, future scope and SDG mapping.
+6. Use genuine research papers and IEEE-style references. Verify that cited papers and sources actually exist.
+7. Include actual project screenshots wherever available.
+8. Maintain professional academic language appropriate for a B.Tech Information Technology project at VIT Pune.
+9. Do not fabricate features, implementation details, references, datasets, testing results or performance metrics. If information is missing, ask me rather than making assumptions.
+10. Keep all report-generation files separate from the existing application source code.
+
+# DIAGRAMS AND TECHNICAL DESIGN
+
+Pay particular attention to Chapter 3.
+
+Generate technically accurate diagrams based on the actual implementation, not generic illustrations.
+
+Include:
+- System Architecture Diagram.
+- Context-Level DFD (Level 0).
+- DFD Level 1.
+- DFD Level 2 wherever necessary.
+- UML Use Case Diagram.
+- UML Class Diagram.
+- UML Sequence Diagrams for important workflows.
+- UML Activity Diagrams.
+- ER Diagram matching the actual database.
+- Component Diagram.
+- Deployment Diagram.
+- Additional flowcharts wherever useful.
+
+Every diagram must have:
+- A proper figure number and caption.
+- Clear labels and directional arrows.
+- Correct relationships and notation.
+- A detailed explanation in the report.
+- A reference within the relevant chapter text.
+
+Use PlantUML or Mermaid as appropriate. Render the diagrams into high-quality PNG/SVG images and embed them in the DOCX.
+
+Do not omit a relevant diagram simply to save time. If a diagram is not applicable, explain why.
+
+# REPORT CONTENT
+
+Follow all seven chapters in the supplied template:
+
+**Chapter 1 – Introduction**
+Background and Basics, Motivation, Literature Survey (8–12 relevant papers), Gap Identification, Objectives, Problem Statement and Organization of the Report.
+
+**Chapter 2 – Project Planning and Management**
+SRS, Functional and Non-Functional Requirements, Hardware and Software Requirements, Project Process Modeling, Mathematical Formulation (if applicable), Module Implementation, Ablation Study (if applicable), Benchmarking and Project Scheduling.
+
+**Chapter 3 – Analysis and Design**
+System Architecture, DFD, UML Diagrams, ER Diagram, Database Design and Interface Design.
+
+**Chapter 4 – Methodologies**
+Proposed Approach, Algorithms, Tools, Technologies, Libraries and Implementation Details.
+
+**Chapter 5 – Testing**
+Unit Testing, Integration Testing and appropriate additional testing methods, with properly documented test cases and results.
+
+**Chapter 6 – Results and Discussion**
+Experimental Setup, Datasets (if applicable), Overall Performance Comparison, Ablation Study (if applicable), Robustness Analysis and Interpretability/Discussion of Results.
+
+**Chapter 7 – Conclusion and Future Scope**
+Conclusion, Future Scope and Evidence of Sustainable Development Goals.
+
+Also include the title page, certificate, acknowledgements, abstract (150–250 words), keywords, list of figures, list of tables, abbreviations, table of contents, IEEE references and plagiarism report placeholder.
+
+# FINAL DELIVERABLES
+
+Generate:
+
+1. Complete editable DOCX report.
+2. PDF version.
+3. All diagram source files and rendered diagrams.
+4. Supporting screenshots and assets organised into appropriate folders.
+
+Follow the sample's formatting as closely as possible, including A4 page layout, fonts, margins, headings, paragraph spacing, captions, tables and page numbering.
+
+# QUALITY CHECK
+
+Before completing the task, verify that:
+
+- Every required section in the sample template is covered.
+- All seven chapters are complete.
+- Diagrams accurately represent the actual implementation.
+- UML relationships and database relationships are correct.
+- All figures and tables are numbered and referenced.
+- IEEE citations match the reference list.
+- Testing results and performance metrics are evidence-based.
+- SDG claims are justified.
+- The document is properly formatted and editable.
+- The PDF and DOCX contain consistent content.
+- No unfilled placeholders remain except information I have not provided.
+
+**IMPORTANT:** Do not just create an outline or a basic draft. Generate the actual complete report with all diagrams, tables, explanations and supporting assets.
+
+Start by analysing `EDI_Report_Template_Students` and my complete project repository. Identify any missing information and ask me specific questions when necessary. Once sufficient information is available, proceed with generating the complete report.
+
+Do not modify or break my existing application source code. Keep all report-generation files separate.
+
+The final result should be a polished, technically accurate and academically presentable EDI project report suitable for faculty review at VIT Pune.
+
+Keep placeholders only for student names, PRNs, guide details, signatures and other information I have not provided.
